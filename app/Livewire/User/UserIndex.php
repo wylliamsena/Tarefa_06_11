@@ -2,12 +2,22 @@
 
 namespace App\Livewire\User;
 
+use App\Models\User;
 use Livewire\Component;
 
 class UserIndex extends Component
 {
     public function render()
     {
-        return view('livewire.user.user-index');
+        $users = User::where('name', 'like','%'.$this->search.'%')->get();
+        return view('livewire.user.user-index', compact('users'));
+    }
+    
+    function delete($userID){
+        $user = User::find($userID);
+        if ($user){
+            $user->delete();
+            session()->flash('success','Excluído');
+        }       
     }
 }

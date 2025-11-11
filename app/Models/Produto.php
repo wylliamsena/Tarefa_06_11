@@ -7,11 +7,16 @@ use Illuminate\Database\Eloquent\Model;
 
 class Produto extends Model
 {
-    use HasFactory;
-
-    public $fillable =[
+    protected $fillable = [
         'nome',
+        'descricao',
+        'preco',
         'quantidade',
-        'valor'
+        'quantidade_minima'
     ];
+
+    public function movimentacoes()
+    {
+        return $this->hasMany(Movimentacao::class, 'produto_id');
+    }
 }

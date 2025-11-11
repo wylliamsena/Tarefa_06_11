@@ -10,16 +10,21 @@ class Login extends Component
     public $email;
     public $password;
 
-    public function login(){
-        if(Auth::attempt(['email'=> $this->email, 'password'=>$this->password])){
+    public function login()
+    {
+        if (Auth::attempt([
+            'email' => $this->email,
+            'password' => $this->password
+        ])) {
             session()->regenerate();
             return redirect()->route('dashboard');
         }
 
-        session()->flash('error','credenciais incorretas');
+        session()->flash('error', 'credenciais incorretas');
     }
     public function render()
     {
+          Auth::logout();
         return view('livewire.auth.login');
     }
 }

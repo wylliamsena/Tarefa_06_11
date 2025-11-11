@@ -11,11 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('produtos', function (Blueprint $table) {
+          Schema::create('produtos', function (Blueprint $table) {
             $table->id();
-            $table->string('name', 80)->nullable(false);
+            $table->string('nome');
+            $table->text('descricao');
+            $table->decimal('preco', 10, 2);
             $table->integer('quantidade');
-            $table->decimal('valor', 10,2)->nullable(false);
+            $table->integer('quantidade_minima');
             $table->timestamps();
         });
     }
